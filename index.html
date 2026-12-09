@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026冬–2027春 机票省钱全网深挖看板｜广深港⇄乌鲁木齐 · 广州⇄海口/三亚</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --border: #dfe5f0;
+      --border-strong: #c7d2e5;
+      --text: #141b2d;
+      --text-muted: #55627c;
+      --primary: #1a56db;
+      --primary-soft: #e8effd;
+      --accent: #0e7490;
+      --accent-soft: #e0f5f9;
+      --success: #0f766e;
+      --success-soft: #e0f5f1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e6;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --shadow: 0 2px 10px rgba(20, 27, 45, 0.05);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c111d;
+      --surface: #151c2c;
+      --surface-alt: #1d263b;
+      --border: #28344f;
+      --border-strong: #394a6d;
+      --text: #eef2ff;
+      --text-muted: #9aa7c2;
+      --primary: #5b93ff;
+      --primary-soft: rgba(91, 147, 255, 0.15);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --success: #2dd4bf;
+      --success-soft: rgba(45, 212, 191, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.15);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.15);
+      --purple: #c4b5fd;
+      --purple-soft: rgba(196, 181, 253, 0.15);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.35;
+      letter-spacing: -0.3px;
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-input {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      min-width: 240px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* KPI / Baseline Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 3px;
+    }
+    .kpi-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Sticky Tabs */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      padding: 8px 0 12px;
+      margin-bottom: 12px;
+    }
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow);
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Layout & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin: -4px 0 14px;
+    }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: 11px;
+      padding: 13px 16px;
+      margin: 12px 0;
+      font-size: 13.5px;
+      border-left: 4px solid;
+    }
+    .callout-info { background: var(--primary-soft); border-left-color: var(--primary); }
+    .callout-success { background: var(--success-soft); border-left-color: var(--success); }
+    .callout-warn { background: var(--warn-soft); border-left-color: var(--warn); }
+    .callout-danger { background: var(--danger-soft); border-left-color: var(--danger); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin: 10px 0 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 620px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+    /* Lists */
+    ul.clean-list {
+      margin: 8px 0;
+      padding-left: 18px;
+    }
+    ul.clean-list li { margin-bottom: 7px; }
+
+    /* Comment vs Post Contrast Card */
+    .contrast-box {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 720px) {
+      .contrast-box { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .post-side {
+      padding-right: 10px;
+      border-right: 1px dashed var(--border-strong);
+    }
+    @media (max-width: 720px) {
+      .post-side { padding-right: 0; border-right: none; border-bottom: 1px dashed var(--border-strong); padding-bottom: 10px; }
+    }
+    .side-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      display: inline-block;
+    }
+    .quote-line {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .quote-author {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    details.source-drawer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    details.source-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    details.source-drawer[open] summary {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .hidden-by-search { display: none !important; }
+    .search-banner {
+      display: none;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 10px 16px;
+      border-radius: 11px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-badges">
+            <span class="badge badge-primary">Grok 4.7 (xhigh 最高思考) 4轮检索</span>
+            <span class="badge badge-success">Antigravity 全程监工审计 + 官方交叉核验</span>
+            <span class="badge badge-accent">锁定窗口：2026.12 – 2027.02（元旦/寒假/春节）</span>
+            <span class="badge badge-danger">已剔除硬广/水军 · 显式标注疑似软广</span>
+          </div>
+          <h1>2026冬–2027春 机票省钱全网实证看板</h1>
+          <p class="hero-sub">
+            核心航线：<strong>① 广州⇄乌鲁木齐 · ② 深圳⇄乌鲁木齐 · ③ 香港⇄乌鲁木齐 · ④ 广州⇄海南（海口/三亚）</strong>｜覆盖小红书 24 篇深读笔记与 600+ 条评论、B站 9 支视频高赞评论、航司运输总条件/里程手册/退税官网（数据核验截至 2026-12-09，不含甩尾弃程野路子）。
+          </p>
+        </div>
+        <div class="controls-row">
+          <input id="globalSearch" type="search" class="search-input" placeholder="全局检索关键词（如：离境税、次卡、美兰、行李...）" />
+          <button id="themeToggle" class="btn" type="button">切换深色/浅色</button>
+        </div>
+      </div>
+
+      <!-- Verified Baseline Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">📅 法定假期与春运日历锚点</div>
+          <div class="kpi-val">元旦 1.1–1.3 ｜ 春节 2.5–2.13</div>
+          <div class="kpi-note">除夕 2027-02-05（周五，连休9天）；传统春运屏蔽窗：<strong>2027-01-22（腊月十五）至 03-02（正月廿五）</strong>。</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">⛽ 国内燃油+机建基准（2026-12-05起）</div>
+          <div class="kpi-val">≤800km 130元 ｜ &gt;800km 200元</div>
+          <div class="kpi-note">≤800km 燃油80+机建50（广琼适用）；&gt;800km 燃油150+机建50（粤疆适用，<strong>非联程中转两段税油高达400元</strong>）。</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">🎫 随心飞 / 次卡冬春可用边界</div>
+          <div class="kpi-val">元旦可用 ✅ ｜ 春运全屏蔽 ⛔</div>
+          <div class="kpi-note">海航 666/2666 已于 12-08 22:00 放 1.1–1.15 票（199+税油，多红眼）；1.22–3.02 全面禁用且不可加价。</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">✈️ 旺季锁票头号铁律（评论区共识）</div>
+          <div class="kpi-val">去返解耦 · 先锁出疆/出岛返程</div>
+          <div class="kpi-note">除夕去程偶有临期跳水，但<strong>初五至初八（2.10–2.13）返程必提前锁</strong>；南航每班固定兑经济舱仅放 <strong>2 张</strong>。</div>
+        </div>
+      </div>
+    </header>
+
+    <div id="searchBanner" class="search-banner"></div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-bar">
+      <div class="tabs-scroll" id="tabStrip">
+        <button class="tab-btn active" data-tab="tab-overview">1. 决策总览 &amp; 通用方法论</button>
+        <button class="tab-btn" data-tab="tab-can-urc">2. 广州 ⇄ 乌鲁木齐</button>
+        <button class="tab-btn" data-tab="tab-szx-urc">3. 深圳 ⇄ 乌鲁木齐（含广深开口）</button>
+        <button class="tab-btn" data-tab="tab-hkg-urc">4. 香港 ⇄ 乌鲁木齐（签注&amp;退税）</button>
+        <button class="tab-btn" data-tab="tab-can-hn">5. 广州 ⇄ 海口/三亚（含湾区联动）</button>
+        <button class="tab-btn" data-tab="tab-comments-ads">6. 评论区神技 vs 广告避坑墙</button>
+        <button class="tab-btn" data-tab="tab-leads">7. 待深挖线索池 &amp; 监工审计</button>
+      </div>
+    </nav>
+
+    <!-- ==================== TAB 1: OVERVIEW & GENERAL METHODOLOGY ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="card searchable">
+        <h2>一、四条核心航线 2026.12–2027.02 最优购票策略一图流</h2>
+        <p class="section-lead">按「12月平峰 / 元旦及1月上中旬 / 春运与春节（1.22–2.15）」三个时间切片拆解，直接对齐实测底价与最优工具：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核心航线</th>
+                <th>单程税油基准</th>
+                <th>12月中下旬–元旦–1月21日前（次卡/错峰甜点期）</th>
+                <th>1月22日–2月中旬春运/春节（现金全价期破局打法）</th>
+                <th>头号踩坑红线（评论区高频翻车）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 广州 ⇄ 乌鲁木齐</strong><br><span class="badge badge-primary">CAN ⇄ URC</span></td>
+                <td class="num">200 元/段<br><small>(150油+50建)</small></td>
+                <td>
+                  • 12月上中旬直飞往返实测 <strong>1,800–2,000元</strong>（单程低至700+）<br>
+                  • 海航 <code>HU7223/4</code>（广州-乌市-和田前半段直达）或经青岛/天津/郑州一票中转（单程 <strong>600–700+元</strong>）<br>
+                  • 海航666持卡人可抢 1.1–1.15 批次 <code>199+200=399元</code>
+                </td>
+                <td>
+                  • 去返解耦：初一去程中转实测约 <strong>1,300元</strong>，但 2.13 返程直飞极贵，返程必须提前锁<br>
+                  • 南航里程固定兑（D区单程经济 <strong>25,000里程+200元</strong>，每班仅2张，先锁大人）<br>
+                  • 一票联程经西安/兰州/郑州蹭<strong>机场集团免费住宿</strong>
+                </td>
+                <td>
+                  • 九元 <code>AQ1165/6</code>（经停贵阳）手提限 <code>20×30×40cm</code>，20寸箱进不去，&gt;2000km超重费最高档反杀<br>
+                  • 分开买两段非联程：多交 <strong>200元</strong> 税油 + 冬季冻雾延误后段作废
+                </td>
+              </tr>
+              <tr>
+                <td><strong>② 深圳 ⇄ 乌鲁木齐</strong><br><span class="badge badge-primary">SZX ⇄ URC</span></td>
+                <td class="num">200 元/段<br><small>(150油+50建)</small></td>
+                <td>
+                  • <strong>次卡组合王炸</strong>：11月放票期海航次卡+深航次卡直飞往返仅 <strong>1,588–1,688元</strong>（含20kg行李），比广州直飞省~1000元<br>
+                  • <strong>广深开口程</strong>（广去深回/深去广回）实测约 <strong>1,916元</strong><br>
+                  • 12-08晚海航666放票：深圳去乌市直飞可抢，回程抢郑州/天津中转
+                </td>
+                <td>
+                  • 跨年往返实测约 <strong>2,600元</strong>；春运期间与广州同步比价，谁先放出折扣经济舱锁谁<br>
+                  • 盯深航/国航系与南航双边里程票，利用广深城际半小时互换进出港
+                </td>
+                <td>
+                  • 乌航 <code>UQ2616</code>（深圳-乌市-于田早班）平台展示<strong>取消率30%</strong>，慎接同日后段<br>
+                  • 乌航 2026-09-21 新规：经济子舱 <code>V/N/A/U/T</code> <strong>无免费托运行李额</strong>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>③ 香港 ⇄ 乌鲁木齐</strong><br><span class="badge badge-accent">HKG ⇄ URC</span></td>
+                <td class="num">含税打包计价<br><small>(可退200港币离境税)</small></td>
+                <td>
+                  • <strong>明确价格洼地</strong>：<code>12.18–27</code> 及 <code>12.31–1.9</code> 跨年香港经济南/山东中转往返含税实测仅 <strong>1,700–1,720元</strong>！<br>
+                  • 深圳湾/西九龙/蛇口当日或前一日抵港乘机，在 <code>apdtrefund.hk</code> 额外退 <strong>200港元</strong> 离境税
+                </td>
+                <td>
+                  • <strong>春节并非避风港</strong>：香港 2027 年初一至初四（2.6–2.9）连休4天，评论一致反馈春节香港飞乌市同样昂贵<br>
+                  • 12月冬春直飞仅剩<strong>国泰 CX998</strong>（每周三班01:00红眼A330）与<strong>南航 CZ604</strong>（每周两班）
+                </td>
+                <td>
+                  • <strong>证件死线</strong>：飞内地<strong>不能用白本护照过境</strong>！必须持<strong>港澳通行证 + 2次有效签注</strong>（往返进港2次），评论有人只办1次值机被拒亏1200元！
+                </td>
+              </tr>
+              <tr>
+                <td><strong>④ 广州 ⇄ 海口/三亚</strong><br><span class="badge badge-success">CAN ⇄ HAK/SYX</span></td>
+                <td class="num">130 元/段<br><small>(80油+50建)</small></td>
+                <td>
+                  • <strong>官方直播间单次卡</strong>：海航直播间 <code>409次卡×2+税油</code> 约 <strong>1,000元</strong> 拿下广州⇄海口往返（不兑全额退）<br>
+                  • 元旦可用海航666（<code>199+130=329元</code>）<br>
+                  • <strong>三亚→香港错峰</strong>：平季曾出含税 <strong>352–399元</strong>
+                </td>
+                <td>
+                  • <strong>先锁出岛票</strong> + <strong>飞海口美兰无缝转东环高铁</strong>（113元至三亚/亚龙湾，开口程实测省1000元）<br>
+                  • <strong>南航里程锁舱</strong>：特殊表经济 <strong>10,000</strong> / 公务 <strong>16,000里程</strong> + 130元（深圳⇄海口 <strong>9,000里程</strong>）<br>
+                  • 联动反查：<strong>佛山直飞三亚</strong>（每日1班）、<strong>珠海飞海口</strong>（每日10-12班）、<strong>香港航空/快运飞三亚</strong>
+                </td>
+                <td>
+                  • 美兰换高铁冬季托运须留 <strong>1小时</strong>，<code>21:30</code>后落地慎接末班车<br>
+                  • 美兰只通<strong>东环（陵水/亚龙湾）</strong>，网传“改买崖州站”属西环不通！<br>
+                  • 春运环岛高铁须在12306开售日同步抢
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card searchable">
+          <h3>🔍 底层机制一：OTA 比价与“越刷越贵/大数据杀熟”真相</h3>
+          <ul class="clean-list">
+            <li><strong>真实定价机制</strong>：同一经济舱被切为多档字母子舱（Y全价往下 K/M/Q/E/V/H 等），全网共享库存。最低档剩 1–2 张被买走，或有人填到支付页<strong>未付款临时锁座 5–15 分钟</strong>，外加 OTA 缓存滞后，就会出现“刷新一次暴涨 500 元”（如小红书 <code>航见 AeroInsight</code> 539赞帖下 840元 V舱跳 1360元 K舱案例）。</li>
+            <li><strong>平台补贴 vs 官网直销</strong>：不存在“永远官网便宜”或“永远 OTA 便宜”。OTA 有平台券/补贴把票面做低，但也常默认勾选“返现套餐/退票无忧/延误险”；同时有用户实测同一时间个人账号比客服截图贵（投诉举证难）。</li>
+            <li><strong>可落地三步核价法</strong>：
+              <ol>
+                <li><strong>三端同查对齐字母</strong>：选定航班号后，同时对 <strong>1 家主流 OTA + 航司官方 App/小程序 + 航旅纵横</strong>（民航官方直销入口，无代理加价），重点核对<strong>子舱位字母、免费托运行李额、退改费率</strong>。</li>
+                <li><strong>多人同行“1人探底拆单买”</strong>：当最低价子舱仅剩 1 张时，直接搜“2人”系统会把两张全部拉高到下一档高价舱！务必先用 <strong>1人搜索</strong>，若单人价更低，先买下最后 1 张低价票，第 2 人再单独买下一档。</li>
+                <li><strong>售后/改签直接找航司</strong>：B站 12.8万播视频高赞（前航旅员工 2105 赞）：同舱余票极少时第三方平台改签会加价操作，出票后改签优先直接联系航司官方客服；远离任何异国/跨航司违规票代（出事后航司后台无法接管退改）。</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <h3>⏱️ 底层机制二：冬季/春运购票时机 &amp; 四大伪常识证伪</h3>
+          <ul class="clean-list">
+            <li><strong>别把国际线“提前70-90天U型底”生套国内春运</strong>：国内春运去程与返程完全分裂（小红书 <code>疯子galaxy</code> 163评热帖交叉）：
+              <ul>
+                <li><strong>去程（尤其除夕 2.5 当天或初一至初三）</strong>：多人实测临近几天会降价（去年有人退高铁改买除夕降价机票）。</li>
+                <li><strong>返程（初五至初八，尤其 2.12–2.13）及寒假首周（1.25前后）</strong>：<strong>绝不能赌临期！</strong>评论区赌输案例集中在返程（高铁候补不上、机票经济舱售罄只剩数千至上万元公务舱）。</li>
+              </ul>
+            </li>
+            <li><strong>❌ 监工证伪的 4 个网传伪攻略</strong>：
+              <ol>
+                <li><span class="badge badge-danger">伪规律</span> <strong>“下午 13–15 点退票回流 / 晚 22:30 放特价舱”</strong>：仅见于营销号口令软文，全网真实旅客评论零印证。</li>
+                <li><span class="badge badge-danger">伪低价</span> <strong>“航司会员日打折买春运票”</strong>：网传会员日日历互相打架（东航9/18日、国航15日/同月同日等），且本轮春运评论<strong>零人靠会员日买到春运低价</strong>，旺季大促通常直接屏蔽春运。</li>
+                <li><span class="badge badge-danger">伪甜点</span> <strong>“广州飞海口/三亚 &lt;800km 南航只要 6,000 里程”</strong>：经查《南航明珠手册》，广琼被单列进<strong>特殊航线表</strong>，单程经济实收 <strong>10,000 里程</strong>。</li>
+                <li><span class="badge badge-danger">伪换乘</span> <strong>“海口美兰买不到三亚站高铁就改买崖州站”</strong>：美兰站只通<strong>东环线</strong>（可买<strong>陵水/亚龙湾站</strong>），崖州站在西环线根本无直达车！</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <h3>💳 底层机制三：2026冬春在售次卡 / 随心飞 / 里程票全局盘点</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>产品 / 工具体系</th>
+                <th>2026.12–2027.02 可用窗口与核心规则</th>
+                <th>四大目标航线适配度与隐藏限制</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>海航随心飞 PLUS<br>666 / 2666 版</strong></td>
+                <td>
+                  • <strong>元旦（1.1–1.3）及 1.21 前可用</strong>；12月8日 22:00 刚放 1.1–1.15 批次（1月航班量比12月缩减约20%）<br>
+                  • <strong>春运全面屏蔽</strong>：<code>2027-01-22 至 03-02</code>（腊月十五至正月廿五）禁用，<strong>无加价可飞条款</strong>
+                </td>
+                <td>
+                  • 每次兑票付 <strong>199元 + 机建燃油</strong>（飞海南实付 329元，飞乌市实付 399元）；最多同时锁 3 段未飞，3次未飞作废<br>
+                  • 666限 <code>20:00–08:00</code> 红眼（白天S舱仅滞销尾货偶开）；广州/深圳出发热门线需卡点抢，乌市飞一趟即回本
+                </td>
+              </tr>
+              <tr>
+                <td><strong>航司官方直播间单次卡</strong><br><small>(抖音/飞猪/官方App直播)</small></td>
+                <td>
+                  • 单次/往返定额卡（如评论实测海航直播间 <code>409单次卡</code>、<code>259/699次卡</code>、深航 <code>699次卡</code>）<br>
+                  • 最大优势：<strong>不预约兑换可随时全额免费退</strong>，适合先囤券蹲放舱
+                </td>
+                <td>
+                  • 11月实测：海航609+深航699次卡=<strong>1588元</strong>拿下深圳⇄乌市直飞往返；海航409次卡×2=约<strong>1000元</strong>拿下广州⇄海口往返<br>
+                  • 注意：春运高峰日期大多屏蔽或配额极少（深航699乌市返程11月下旬已兑空）
+                </td>
+              </tr>
+              <tr>
+                <td><strong>南航明珠里程（CZ）</strong></td>
+                <td>
+                  • <strong>春运全价期头号硬通货</strong>（固定兑换表不随现金涨价）<br>
+                  • 关键规律：国内热门日期每班<strong>固定兑经济舱通常仅放 2 张</strong>！后续补放多为动态兑或明珠经济舱（里程上浮25%+）
+                </td>
+                <td>
+                  • 广州/深圳⇄乌鲁木齐（D区 3001-5000km）：单程经济约 <strong>25,000 里程</strong> + 200元税油<br>
+                  • 广州⇄海口/三亚（特殊表）：单程经济 <strong>10,000</strong> / 明珠经济 <strong>12,000</strong> / 公务 <strong>16,000 里程</strong> + 130元（深圳⇄海口 <strong>9,000</strong>）<br>
+                  • 家庭策略：<strong>2名成人先锁那2张固定兑，儿童直接买全价五折现金票保底</strong>，切勿死等全家同班
+                </td>
+              </tr>
+              <tr>
+                <td><strong>国泰亚洲万里通 &amp;<br>香港汇丰 RC 加赠</strong></td>
+                <td>
+                  • <strong>亚万官方公告硬截止</strong>：<code>2027-01-05 00:00 HKT</code> 起<strong>伙伴航司奖励票涨价</strong>且停办同伴奖（1.4 23:59前出票按旧表；国泰自营标准表不变）<br>
+                  • <strong>汇丰 RC 兑金鹏/南航加赠30%</strong>：活动期 <code>2026.12.01–12.31</code>（金鹏上限首1500 RC）
+                </td>
+                <td>
+                  • ⚠️ <strong>监工排雷</strong>：金鹏官网写明汇丰 RC <strong>额外加赠的 30% 积分于 2027-02-28 或之前才入账</strong>——远水救不了今年春运出票！仅能依赖基础兑换部分（若即时到账）或留作明年夏秋新疆旺季使用
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GUANGZHOU <-> URUMQI ==================== -->
+    <section id="tab-can-urc" class="tab-panel">
+      <div class="card searchable">
+        <h2>航线①：广州白云（CAN）⇄ 乌鲁木齐天山（URC）冬季省钱攻略</h2>
+        <p class="section-lead">航距约 3,295 公里（飞行约 5小时35分），单程刚性税油 200 元（150燃油+50机建）。南航双枢纽大本营，运力最厚但圣诞与春运返程溢价凶猛。</p>
+
+        <div class="callout callout-info">
+          <strong>💡 核心执飞格局与隐藏“伪经停真直达”航班：</strong><br>
+          • <strong>纯直飞主力</strong>：南航（每日多班，2026/27冬春持续加密）、国航（每日班）。<br>
+          • <strong>海航隐藏直达段 <code>HU7223 / HU7224</code></strong>：2026-10-25 冬春航季恢复「广州—乌鲁木齐—和田」天天班（B737-800）。去程 <code>06:40–12:30</code> 抵达乌市，回程 <code>19:30–00:40(+1)</code> 返抵广州——只买广乌段实质就是无经停直飞，常有海航早晚班折扣或次卡仓位！<br>
+          • <strong>九元航空经停线 <code>AQ1165 / AQ1166</code></strong>：经监工专项核实，九元广乌线<strong>经停贵阳龙洞堡机场</strong>（全程约7小时），只收 1 份机建燃油（200元），但有严格行李框限制（详看下方避坑）。
+        </div>
+
+        <h3>📊 小红书评论区近期真实成交价切片（2026.11–12 实采）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>出行时间窗口</th>
+                <th>航程类型</th>
+                <th>实测含税价（单人）</th>
+                <th>来源与附注（来自笔记 6ae990e2 / 6b0fbb73 等评论区）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12月上中旬（如 12.10 / 12.12–20）</td>
+                <td>单程直飞 / 往返直飞</td>
+                <td class="num">单程 700+ ~ 1,040 元<br>往返 1,800 ~ 2,000 元</td>
+                <td>网友 <code>LIAN</code> 12.10 携程买去程直飞 700+；<code>momo</code> 买国航 12.12–20 直飞往返 2,000 元；<code>李哎哟</code> 12.13 往返 1,800 元（提前1个月订）。</td>
+              </tr>
+              <tr>
+                <td>12月中下旬（临近圣诞 12.20+）</td>
+                <td>往返直飞 vs 中转</td>
+                <td class="num">直飞 2,500 ~ 2,800 元<br>单程中转 600 ~ 700+ 元</td>
+                <td><code>Joyce学摄影</code> 12.20 往返 2,500+；<code>戴振霖</code> 走<strong>青岛中转单程 700+ 元且享青岛机场免费住宿</strong>；<code>可乐多加冰</code> 蹲海航临期1折中转 600+ 元。</td>
+              </tr>
+              <tr>
+                <td>2027年1月中旬（寒假启动期）</td>
+                <td>家庭往返 / 阿勒泰返穗</td>
+                <td class="num">两大一小往返 5,000 元</td>
+                <td>网友 <code>Cc</code> 1月中旬两大一小往返刚好 5,000 元；<code>ALEX</code> 1月6日阿勒泰回广州 2人共 2,740 元（人均1,370元）。</td>
+              </tr>
+              <tr>
+                <td>2027春节（初一 2.6 / 初三 2.8 / 初八 2.13）</td>
+                <td>春节去返程</td>
+                <td class="num">初一去程中转 1,300 元<br>初三往返 3,000–4,000 元</td>
+                <td><code>奶茶不加糖</code> 初一出发中转 1,300 元并强调“回程更贵”；<code>momo</code> 点名 <strong>2月13日（初八）乌市飞广深极贵</strong>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout callout-success">
+            <strong>✅ 广州⇄乌市 3 条验证省钱打法：</strong>
+            <ul class="clean-list">
+              <li><strong>去返程拆开买（直飞+中转混搭）</strong>：评论区高频实操——去程提前1周~半月蹲单程直飞特价（或初一/除夕低谷中转），<strong>回程提前 1 个月以上锁死</strong>；网友 <code>LIAN</code> 去程直飞 700+、回程拆两段均含 20kg 行李约 1400+。</li>
+              <li><strong>优选“一票联程中转 + 机场集团免费酒店”</strong>：评论实测低价中转点集中在<strong>青岛、郑州、天津</strong>（以及规则成熟的<strong>兰州“经兰飞”、西安“西悦行”</strong>）。务必在平台买<strong>同一票号联程</strong>，防冬季乌市冻雾/降雪前段延误导致后段作废！</li>
+              <li><strong>盯两段税油差</strong>：自拼两段 &gt;800km 非联程票需付 <strong>400元</strong> 机建燃油（比直飞/经停多付 200 元），中转裸票至少要比直飞低 400 元以上才值得折腾。</li>
+            </ul>
+          </div>
+
+          <div class="callout callout-danger">
+            <strong>⚠️ 广州⇄乌市 3 个必防暗坑：</strong>
+            <ul class="clean-list">
+              <li><strong>九元航空行李刺客</strong>：<code>2026-09-24</code> 新总条件规定“无行李特惠”0托运，“标准经济舱”10kg（以购票页展示为准）；手提严限 <strong>1件 7kg 且 20×30×40cm（普通20寸登机箱进不了框！）</strong>。广乌 3,295km 属 &gt;2000km 最高收费档，冬装超重现场补费极贵。</li>
+              <li><strong>南航免费中转住宿误区</strong>：经监工查证南航官网，南航自营免费中转酒店<strong>仅限国际/港澳台联程票</strong>！纯国内广乌中转（如经郑州/武汉/西安/兰州）领免费房靠的是<strong>中转地机场集团政策</strong>（微信小程序“中转旅客服务通”/“西安机场旅客服务”，默认同性拼房，单住补 100–120 元）。</li>
+              <li><strong>雪具托运双表冲突</strong>：南航官网一处写“每客免费托运1套≤23kg/203cm不占额”，另一处国内特殊行李表写“计入免费额、超出按件收费”，带雪板务必出票前按舱位致电 95539 录音确认！（注：天津航空 <code>826</code> 票号至 2027-03-31 免费额外托运20kg雪具，但仅限经乌市中转终到阿勒泰/富蕴等五地，纯到乌市不享）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="source-drawer">
+          <summary>📎 展开查看本航线核心溯源帖子与官方文件</summary>
+          <ul class="clean-list">
+            <li>小红书｜盛夏与琰卿《12月中好价广州往返乌鲁木齐！》（2026-11-03，83评）：<a href="https://www.xiaohongshu.com/search_result/6ae990e20000000003000695?xsec_token=ABZ3kOo16NXux9uEXq_Hqo8Rhh_QrMu6jT1K3Jc3xWod0=&xsec_source=" target="_blank">点击打开原帖</a></li>
+            <li>小红书｜为什么鱼每天都好困zzZ《揪揪孩子，这机票太贵了》（2026-12-02，54评，含大量春节报价与已剔除票代）：<a href="https://www.xiaohongshu.com/search_result/6b0fbb73000000002402df92?xsec_token=ABDjIaMpJBG1YxT5eEL1J18I4JNX7CsQev8KyCUNClibk=&xsec_source=" target="_blank">点击打开原帖</a></li>
+            <li>小红书 <span class="badge badge-warn">[疑似广告/推广]</span>｜大太阳🌞《2026年12月广州往返乌鲁木齐1458元》（2026-11-25，带扶持话题标签，作者拒答购票入口，评论实查为2000元）：<a href="https://www.xiaohongshu.com/search_result/6b0659e1000000002a00c834?xsec_token=ABjp6cUvw6WY3nmnwRXzqoZIIN-2D-IvReG13Wa6GamBM=&xsec_source=" target="_blank">点击打开原帖</a></li>
+            <li>官方航讯｜中国民航网（2026-10-23）海航恢复 <code>HU7223/4</code> 广州—乌鲁木齐—和田；九元航空《国内运输总条件》（2026-09-24生效）及 <code>AQ1165/6</code> 贵阳经停航季表。</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SHENZHEN <-> URUMQI ==================== -->
+    <section id="tab-szx-urc" class="tab-panel">
+      <div class="card searchable">
+        <h2>航线②：深圳宝安（SZX）⇄ 乌鲁木齐（URC）及广深互换开口攻略</h2>
+        <p class="section-lead">2026年12月样本周直飞约 38 班/周（南航约14班/周，另有深航、山航、乌航及海航产品），飞行约 5.5–5.9 小时。</p>
+
+        <div class="grid-2">
+          <div class="callout callout-success">
+            <strong>🎯 深圳线独有优势：深航+海航次卡叠加 &amp; 广深开口</strong>
+            <ul class="clean-list">
+              <li><strong>次卡直飞双拼（省 1,000+ 元实录）</strong>：203赞热帖 <code>缺点维生素RMB</code> 实测——去程用海航次卡（609+税油），返程用深航次卡（699+税油，深航次卡仅能落深圳不能落广州），<strong>合计 1,588–1,688 元拿下直飞往返且含 20kg 行李</strong>，同期广州直飞往返约 2,700–2,800 元。</li>
+              <li><strong>海航 666 最新抢票动态（12月8日 22:00 实况）</strong>：141评抢票帖确认，1月上旬批次<strong>深圳→乌鲁木齐直飞 199元(+200税油) 有人成功抢到</strong>；返程直飞当晚秒空，但<strong>乌市→郑州/天津→深圳（或广州/揭阳）</strong>中转票仍可兑到（郑州可顺带评估机场中转住宿）。</li>
+              <li><strong>广深互换开口程</strong>：当单边次卡或低价舱售罄时，可组「广州飞乌市 + 乌市飞深圳」（如 11-23 网友实询海航广乌 709+199、乌深 809+199，总计约 <strong>1,916元</strong>）。注意：无次卡的常规裸票状态下，广深直飞价格常贴近（如跨年深圳往返同样 2,600 元），必须两边同查比价，不可盲目默认深圳一定更低。</li>
+            </ul>
+          </div>
+
+          <div class="callout callout-warn">
+            <strong>⚠️ 乌鲁木齐航空（UQ）早班机 <code>UQ2616</code> 专项排雷</strong>
+            <ul class="clean-list">
+              <li><strong>航班实质</strong>：2026-10-25 冬春恢复「于田—乌鲁木齐—深圳」天天班（B737-800）。<code>UQ2616</code> 深圳 <code>06:55</code> 起飞、<code>12:35</code> 到乌市（买深乌段即直达前半段，12月快照常见 2.8 折 <strong>1,060元</strong> 低价，低于同日深航 1,343 元与南航 1,980 元）。</li>
+              <li><strong>暗坑① 行李额按子舱一刀切</strong>：据乌航官网《国内运输总条件》（<code>GNYZ202610</code>，2026-09-21生效），经济舱 <code>Y/O/H/K/L/M/X</code> 含 20kg 免费托运，但<strong>特价经济子舱 <code>V / N / A / U / T</code> 为 0 免费托运行李额</strong>！（部分 OTA 摘要页未同步更新，务必以下单页行李条款为准）。</li>
+              <li><strong>暗坑② 准点与取消率</strong>：OTA 航班列表给 <code>UQ2616</code> 标注历史<strong>取消率达 30%</strong>（回程抵深为次日凌晨 01:00）。若坐这班去乌鲁木齐，<strong>当天下午切勿紧接不可退改的第二段疆内交通/包车硬约</strong>；若遇海航系航变，可按总条件申请免费签转同集团航班。</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="source-drawer">
+          <summary>📎 展开查看本航线核心溯源帖子与官方文件</summary>
+          <ul class="clean-list">
+            <li>小红书 <span class="badge badge-warn">[疑似推广后半段跟团，机票次卡算法核实有效]</span>｜缺点维生素RMB《1588拿下深圳直飞乌鲁木齐往返》（2026-11-02，203赞/138评）：<a href="https://www.xiaohongshu.com/search_result/6ae81be3000000000e037be2?xsec_token=ABQALj6H7--P0hBuMNS-sMcwhFkU9QZ72ThjZsy84ZIKs=&xsec_source=" target="_blank">点击打开原帖</a></li>
+            <li>小红书｜不学习变傻帽《海航666卡点抢票》（2026-12-08 昨晚最新，141评）：<a href="https://www.xiaohongshu.com/search_result/6b180fcd000000002802346b?xsec_token=ABNLp_qKZN-cBrHz6wJuXGuGYHk0swdw8PC_ZyzoFBosw=&xsec_source=" target="_blank">点击打开原帖</a></li>
+            <li>官方文件｜乌鲁木齐航空《国内运输总条件》（官网编号 <code>GNYZ202610</code>，2026-09-21 生效）；乌鲁木齐市政府/航空旅游网 2026冬春航季通告。</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: HONG KONG <-> URUMQI ==================== -->
+    <section id="tab-hkg-urc" class="tab-panel">
+      <div class="card searchable">
+        <h2>航线③：香港（HKG）⇄ 乌鲁木齐（URC）班期、洼地、双签注红线与 200 港币退税</h2>
+        <p class="section-lead">大湾区跨境错峰线：12月中下旬至元旦有显著中转洼地，但春节与内地同步放假，且证件签注一步错就会在值机柜台直接废票！</p>
+
+        <div class="grid-3">
+          <div class="kpi-card">
+            <div class="kpi-label">✈️ 2026年12月真实直飞班期</div>
+            <div class="kpi-val">每周仅约 5 班直飞</div>
+            <div class="kpi-note">
+              9-10月“四家齐飞”夏秋加班已结束！12月实际直飞仅：<br>
+              • <strong>国泰 CX998</strong>：周一/四/六 <code>01:00–07:00</code>（A330-300宽体红眼）<br>
+              • <strong>南航 CZ604</strong>：样本周仅周四/日 <code>16:50</code> 起飞<br>
+              （港航/大湾区航空展示班次多为经济南/青岛中转）
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">📉 实测洼地 vs 春节行情</div>
+            <div class="kpi-val">12月底–跨年 ~1,700元</div>
+            <div class="kpi-note">
+              • <code>12.18–27</code> 经济南往返含税 <strong>1,720元</strong><br>
+              • <code>12.31–1.9</code> 经山东往返含税 <strong>1,700元</strong>（还可退200港币离境税）<br>
+              • <strong>春节警告</strong>：香港2027年初一至初四（<code>2.6–2.9</code>）连休4天，评论确认春节香港飞乌市也很贵（3k+）！
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">💸 香港离境税退税红利</div>
+            <div class="kpi-val">立退 200 港元/人</div>
+            <div class="kpi-note">
+              2025.10起离境税涨至 <strong>200港元</strong>。广深陆路/水路赴港<strong>当日或次一历日</strong>起飞可全额退（<strong>2026-11-03起海天柜台停办，统一改线上 <code>apdtrefund.hk</code></strong>）。
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong>🚨 绝对红线：香港 ⇄ 乌鲁木齐（或海口/三亚）绝不能拿护照免签过境！往返必须 2 次香港签注！</strong><br>
+          • <strong>法理边界</strong>：持中国护照免签进港 7 天的前提是“过境前往<strong>第三国/地区</strong>”。乌鲁木齐/海南属于中国内地，从深圳去香港飞内地 = 「内地 → 香港 → 内地」，<strong>必须持《往来港澳通行证》及有效香港签注</strong>！<br>
+          • <strong>评论区真实翻车血泪史</strong>：<br>
+          &nbsp;&nbsp;① 笔记 <code>69fa9969</code>（尤比拿）：买好新疆往返票，<strong>只办了 1 次香港签注</strong>，回程值机被拒，当场多花 <strong>1,200 元</strong> 重买！（香港往返内地 = 去程进港消耗 1 次 + 返程落地香港入境再消耗 1 次 = <strong>必须备足 2 次有效签注</strong>；单程飞才只需 1 次）。<br>
+          &nbsp;&nbsp;② 笔记 <code>69f1e289</code>（小鱼与小猫）：出发前忘办二次签注，被迫利用去程北京大兴中转的 3.5 小时，打车冲去大兴区政务服务中心自助机生死时速补签注。切勿抱任何“第一程没人查”的侥幸心理！
+        </div>
+
+        <div class="card" style="margin-bottom:0; background:var(--surface-alt);">
+          <h3>🧾 2026年11月3日新规：香港机场 200 港元离境税（<code>apdtrefund.hk</code>）退税实操清单</h3>
+          <p class="section-lead">经第 4 轮专项核对香港机管局退税官网（<code>www.apdtrefund.hk/sc/</code>）及 10–12 月两篇高赞实操帖（2156赞 / 308赞）：</p>
+          <ul class="clean-list">
+            <li><strong>适用条件（按日历日算，非24小时）</strong>：从深圳湾、西九龙高铁、福田/罗湖、蛇口码头等陆路或水路抵港，于<strong>抵达当日或下一个历日</strong>乘飞机离港（例如 1日进港，1日或2日飞均可，3日飞不可）；<strong>且在起飞当日或前一日未曾从陆路/水路离开过香港</strong>。前提是机票税费明细中确实代收了 200 港元飞机乘客离境税（联程直挂过境票若出票时已免收则无税可退）。</li>
+            <li><strong>路线 A（深圳湾 / 西九龙高铁等入境香港市区再去 T1/T2）必传「三件套」</strong>：
+              <ol>
+                <li>入境香港使用的<strong>旅行证件</strong>（港澳通行证）；</li>
+                <li>离港航班<strong>登机牌</strong>（纸质或电子截图均可）；</li>
+                <li>写明已缴飞机乘客离境税金额的<strong>机票行程单 / 确认邮件收据</strong>（若OTA账单未拆出税项，找航司或客服开具税费明细）。<br>
+                <em>※ 注：官网与实操帖均<strong>未要求</strong>上传入境小白条、高铁票或船票！</em></li>
+              </ol>
+            </li>
+            <li><strong>路线 B（蛇口邮轮母港 / 封关巴士直达海天中转大楼，人不出禁区）</strong>：2026-11-03 起海天现场退税柜台已关闭！在海天安检后打开 <code>apdtrefund.hk</code>，交通方式选「海天中转大楼（快船/客车/易泊飞）」，上传办登机用的旅行证件并刷脸提交。</li>
+            <li><strong>提交时机与领款方式</strong>：过出境关进入机场禁区有离境记录后即可刷脸提交（离港起 <strong>28 个历日内</strong>有效，逾期作废）。
+              <ul>
+                <li><strong>推荐禁区领港币现金</strong>：审核生成二维码后（多篇实测几分钟出码，但也有陆路转巴士案例进入人工邮件审批；官方承诺一般 3 星期内），180 天内可在机场禁区指定找换店足额领 <strong>200 港元现金（0 手续费）</strong>。</li>
+                <li><strong>电子退回微信/支付宝</strong>：不用排柜台，但会扣渠道手续费（实操帖反馈约 1.9% 即 3–4 港元）并按汇率折算。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <details class="source-drawer">
+          <summary>📎 展开查看本航线核心溯源帖子与官方公告</summary>
+          <ul class="clean-list">
+            <li>官方平台｜香港机管局飞机乘客离境税退税平台：<a href="https://www.apdtrefund.hk/sc/" target="_blank">https://www.apdtrefund.hk/sc/</a> ；香港政府宪报《2027年公众假期》（2026-05-15公布）。</li>
+            <li>小红书｜香港国际机场官方号《飞机乘客离境税拓宽线上退税范围》（2026-11-03）：Note <code>6ae9a0770000000003022d80</code></li>
+            <li>小红书 <span class="badge badge-warn">[疑似模板化涨粉攻略，凭证与官网一致]</span>｜哈里在香港《香港机场坐飞机，离境税200港币先领了再走！》（2156赞/540评）：<a href="https://www.xiaohongshu.com/search_result/6abe86920000000014033be5?xsec_token=ABVeuGWImTuuqG5tdyYjUqb1nrMxjPjOqZHwcV3RapvCE=&xsec_source=" target="_blank">点击打开原帖</a></li>
+            <li>小红书｜小鱼与小猫《香港往返乌鲁木齐北京中转港澳通行证签注》：<a href="https://www.xiaohongshu.com/search_result/69f1e2890000000020039804?xsec_token=ABCIozxzWczD8854qLTxyrokhysipkXEyRzPft_g4TAzQ=&xsec_source=" target="_blank">点击打开原帖</a> ；尤比拿《用港澳通行证坐飞机，小心这个坑》：<a href="https://www.xiaohongshu.com/search_result/69fa99690000000038023796?xsec_token=ABN4fzegSyJHfokZMD0SbjP2X_oJRP50vo9qsJgPaZUuk=&xsec_source=" target="_blank">点击打开原帖</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: GUANGZHOU <-> HAINAN ==================== -->
+    <section id="tab-can-hn" class="tab-panel">
+      <div class="card searchable">
+        <h2>航线④：广州（CAN）⇄ 海南（海口 HAK / 三亚 SYX）冬季避寒与春运出岛破局</h2>
+        <p class="section-lead">12月–2月是海南全年最硬的超级旺季（典型特征：“进岛三五百，出岛三五千甚至只剩万元两舱”）。广海约 484km、广三约 691km，单程税油均为 130 元（80油+50建）。</p>
+
+        <div class="grid-2">
+          <div class="callout callout-success">
+            <strong>🚄 核心打法一：飞海口美兰 + 负一层无缝换东环高铁（或海口/三亚开口程）</strong>
+            <ul class="clean-list">
+              <li><strong>省钱量级</strong>：去三亚直飞溢价高或回程售罄时，改走「海口美兰 ⇄ 东环高铁（二等座至三亚 <strong>113元</strong>）」，多条实测单人/家庭立省 <strong>1,000–1,500+ 元</strong>（如 <code>ྉ酸酸</code> 亚龙湾坐高铁至美兰飞返程省 1,000 元）。</li>
+              <li><strong>美兰 T2 换乘实测动线（2026-11-11 <code>一文漫记</code> 207赞实测）</strong>：出舱走到到达厅 12 分钟 → 取托运行李 5 分钟 → 肯德基旁室内通道步行 5 分钟进候车厅 = <strong>最快 22 分钟</strong>。<strong>冬季带托运+春运安检务必预留 ≥1 小时</strong>！</li>
+              <li><strong>末班车死线</strong>：美兰往三亚末班动车多落在 <code>22:30–22:51</code> 左右，<strong>航班计划落地晚于 21:30 切勿强接当日高铁</strong>（否则被迫在海口住一晚或熬航站楼，吃掉机票差价）。</li>
+              <li><strong>🚨 铁路拓扑纠偏</strong>：美兰站<strong>只通东环线</strong>（文昌-琼海-博鳌-万宁-陵水-<strong>亚龙湾</strong>-三亚；住亚龙湾直接买到亚龙湾站打车仅10分钟20元！）。<strong>崖州站、凤凰机场站在西环线，美兰无直达车</strong>，千万别信“三亚没票改买崖州”！春运期间务必在 <strong>12306 开售日同步锁高铁票</strong>，不可学淡季落地现场买。</li>
+            </ul>
+          </div>
+
+          <div class="callout callout-info">
+            <strong>🎟️ 核心打法二：次卡 / 直播间单次卡 / 南航特殊表里程锁舱</strong>
+            <ul class="clean-list">
+              <li><strong>12月–1月21日前（含元旦）</strong>：
+                <ul>
+                  <li><strong>航司官方直播间单次卡</strong>（监工补抓评论区 <code>11-28广东</code> 实测）：网友用<strong>海航直播间 409元单次卡 × 2 + 税油，约 1,000元拿下广州⇄海口往返</strong>；三亚演唱会高峰有人用 259元次卡替掉 1,300+元直购票（不兑换随时免费退）。</li>
+                  <li><strong>海航随心飞 666</strong>：元旦可用（<code>199 + 130税油 = 329元</code>），广州飞海口/三亚往返班次在海航池中较多，但需卡点抢红眼。</li>
+                </ul>
+              </li>
+              <li><strong>1月22日–3月2日春运期（次卡失效，里程接棒）</strong>：
+                <ul>
+                  <li><strong>南航明珠特殊航线表</strong>：广州⇄海口/三亚单程为 <strong>经济 10,000 / 明珠经济 12,000 / 公务 16,000 里程</strong> + 130元税油（<strong>深圳⇄海口仅需 9,000 / 11,000 / 15,000</strong>）。当春运返程现金票冲上 2,000–4,000+ 元时，1万~1.6万里程性价比极高（注意每班固定兑经济舱仅2张，早锁！）。</li>
+                  <li><strong>海航“飞飞乐”避误区</strong>：2026.11.17–2027.01.05 特别季规则为“乘机后周二抽现金（50–48888元）”，代金券批次年底截止，不能指望靠它抵 2027 春节票。</li>
+                  <li><strong>九元航空广海/广三线</strong>：同样严查手提 <code>20×30×40cm</code> 与“无行李特惠 0kg 托运”，过年带箱子必须先算上买行李额的钱再跟南航/海航比。</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>🗺️ 大湾区 5 机场联动反查表（当广州白云飞海南溢价离谱时）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>替代机场</th>
+                <th>2026/27 冬春航季飞海南实际运力</th>
+                <th>省钱场景与注意事项</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>佛山沙堤（FUO）</strong></td>
+                <td><strong>恢复每天 1 班直飞三亚</strong>（2026.10.25–2027.03.27）<br>计划时刻：佛山 <code>14:00–15:45</code> 三亚；返程 <code>16:45–18:40</code></td>
+                <td>白天黄金时刻！顺路零折腾，白云涨价时必顺手查一眼中联航/佛山出港价（缺点：独苗每天1班，取消无同场替补）。</td>
+              </tr>
+              <tr>
+                <td><strong>珠海金湾（ZUH）</strong></td>
+                <td><strong>珠海—海口每天高达 10–12 班直飞</strong>（海航/南航/北部湾/山航/天航等）；珠海—三亚也有南航 <code>CZ6703</code>、海航 <code>HU6202</code> 直飞</td>
+                <td>大湾区飞海口的高频运力池！广珠城际可达，注意 <code>HU7020</code>（22:50飞）等夜航落地赶不上美兰去三亚末班高铁。</td>
+              </tr>
+              <tr>
+                <td><strong>深圳宝安（SZX）</strong></td>
+                <td>深圳—海口、深圳—三亚常年高密度直飞</td>
+                <td>南航里程换<strong>深圳⇄海口单程经济仅 9,000 里程</strong>（比广州少1,000里程），且可蹲深航自家次卡。</td>
+              </tr>
+              <tr>
+                <td><strong>香港国际（HKG）</strong></td>
+                <td>• <strong>香港—三亚</strong>：<strong>香港航空（HX169等）+ 香港快运（UO）</strong>每周约 12 班（非国泰自营）<br>• <strong>香港—海口</strong>：<strong>海南航空（HU705/719/779）</strong>12.18起每天3班</td>
+                <td>11月初实测<strong>三亚飞香港含税仅 352–399元</strong>（100裸票+税费，走三亚国际港澳台出发人少秒过关）；2月中旬节后单程约 600+ 元起。<strong>同样必须持港澳通行证+有效签注</strong>！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>🛟 海南春节“万元出岛票”真相 &amp; 初五–初八（2.10–2.13）合规破局顺序：</strong><br>
+          B站 92.7万播 &amp; 11.2万播视频高赞点破：出岛过万不是经济舱临时改价宰客，而是<strong>经济舱彻底卖光、页面只剩头等/公务全价尾舱</strong>。<strong>铁律第一条：买去程前必须先把出岛返程锁死！</strong>若临时没买到三亚→广州直飞经济舱，按以下合规梯度破局：<br>
+          <strong>① 东环高铁挪美兰飞大湾区</strong>（三亚/亚龙湾 113元高铁至海口美兰，查飞广州/珠海/深圳/佛山） ➔ <strong>② 飞香港机场再高铁/口岸回广深</strong>（查港航/快运三亚飞香港、海航海口飞香港，须备通行证签注） ➔ <strong>③ 飞内地非热门二线城市中转</strong>（加付1段税油，留足衔接时间） ➔ <strong>④ 免签/持签境外跳板中转</strong>（12月7日小红书 <code>陆小贰</code> 春节出岛实排方案：三亚高铁美兰 113 + 海口飞首尔 1080 + 首尔回内地 900 = <strong>2,093元</strong> 避开国内高价，注意两段国际票非联程互不保护）。
+        </div>
+
+        <details class="source-drawer">
+          <summary>📎 展开查看本航线核心溯源帖子与视频</summary>
+          <ul class="clean-list">
+            <li>小红书｜一文漫记《用时最短✈️🚄海口美兰机场T2转坐高铁》（2026-11-11，207赞/279藏）：<a href="https://www.xiaohongshu.com/search_result/6af48512000000001803a61d?xsec_token=AB1f-LAcYgn-BmNU3LG0xP4zyv3oPCTalKkcw28Nv5Nac=&xsec_source=" target="_blank">点击打开原帖</a></li>
+            <li>小红书｜三挡起步《周杰伦三亚机票便宜方法》（2026-11-25，评论区含广东网友广州⇄海口海航直播间409次卡实测）：<a href="https://www.xiaohongshu.com/search_result/6b06869d000000002500a08e?xsec_token=ABjp6cUvw6WY3nmnwRXzqoZN6NObStOsm9syp9xGUWBGQ=&xsec_source=" target="_blank">点击打开原帖</a></li>
+            <li>小红书｜路人《三亚机场候机中，三亚飞香港人少便宜超丝滑》（2026-11-02，24评已全量核对）：<a href="https://www.xiaohongshu.com/search_result/6ae7fd9800000000150096b8?xsec_token=ABVfB9JwB2eG_QwnElmrqpNQjRzt_nRXA1_PUke-aqj9k=&xsec_source=" target="_blank">点击打开原帖</a></li>
+            <li>小红书｜陆小贰《过年海南返程奇葩方案》（2026-12-07）：<a href="https://www.xiaohongshu.com/search_result/6b167598000000002901110c?xsec_token=AB-LS4VQJFo3d5pNnRWd0FC3b0KLK4ouJmJUtgdNTGoao=&xsec_source=" target="_blank">点击打开原帖</a></li>
+            <li>B站｜这不过分啊《为啥去海南机票这么便宜，回来却贵的离谱？》（92.7万播）：<a href="https://www.bilibili.com/video/BV1Dd4y1H7Ko" target="_blank">BV1Dd4y1H7Ko</a> ；叮当姐爱生活《在三亚过完春节回不去了！机票暴涨过万》（11.2万播）：<a href="https://www.bilibili.com/video/BV1LZ421S7TG" target="_blank">BV1LZ421S7TG</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: COMMENTS GOLDMINE & AD FILTER WALL ==================== -->
+    <section id="tab-comments-ads" class="tab-panel">
+      <div class="card searchable">
+        <h2>评论区价值超越正文：10 组「正文 vs 高赞评论区」黄金对照</h2>
+        <p class="section-lead">严格落实“热门内容与评论双采”——很多笔记正文甚至为空或只晒图，真正能省钱和救命的细节全在评论区：</p>
+
+        <div class="contrast-box">
+          <div class="post-side">
+            <span class="side-tag" style="color:var(--text-muted);">📝 原帖正文（淘想念 · 2026-10-23）</span>
+            <div><strong>《27年春节南航积分购票咨询》</strong>：想换 2027.2.2 去、2.10 回两大两小春节票，发现南航固定兑只放了 2 张，纠结要不要等南航后续再放票让全家坐同一班？</div>
+          </div>
+          <div>
+            <span class="side-tag" style="color:var(--success);">💬 评论区实战共识（51条评论凝练）</span>
+            <div class="quote-line"><span class="quote-author">@飘零 / @yanyanyanxixixi / @兔子爱吃肉：</span>“热门日期南航固定兑每班就 2 张！千万别等全家同一班，后续再放基本变成动态兑或明珠经济舱（1.2万直接涨到1.5万里程）。<strong>最优解：两个大人立刻用里程锁掉那 2 张固定兑，儿童直接电话/现金买全价五折儿童票保底！</strong>”</div>
+          </div>
+        </div>
+
+        <div class="contrast-box">
+          <div class="post-side">
+            <span class="side-tag" style="color:var(--text-muted);">📝 原帖正文（疯子galaxy · 2026-10-30）</span>
+            <div><strong>《春节机票什么时候买便宜啊》</strong>：正文完全空白，仅标题一句话提问，引发 163 条真实旅客博弈。</div>
+          </div>
+          <div>
+            <span class="side-tag" style="color:var(--success);">💬 评论区去返程分裂真相（拉取115条）</span>
+            <div class="quote-line"><span class="quote-author">@Duck屋（7赞）&amp; @知名气人冠军（16赞）：</span>“<strong>去程（尤其除夕当天）</strong>去年越临近越降，我退了高铁改买机票赌赢了；<strong>但返程一定提前买！</strong>我返程没提前买，高铁候补不上，最后被迫买了超贵机票，返程赌临期必输！”</div>
+          </div>
+        </div>
+
+        <div class="contrast-box">
+          <div class="post-side">
+            <span class="side-tag" style="color:var(--text-muted);">📝 原帖正文（菠萝包 · 4738赞 / 6263藏）</span>
+            <div><strong>《机票监控开源项目，推荐star》</strong>：只晒了折线图和钉钉机器人推送说明，正文未贴任何仓库链接。</div>
+          </div>
+          <div>
+            <span class="side-tag" style="color:var(--success);">💬 评论区直接扒出源码与底层接口</span>
+            <div class="quote-line"><span class="quote-author">@草桥站阿芳（19赞）&amp; @hitsuji（31赞）：</span>直接贴出真实 GitHub 地址 <code>github.com/dengmeiluan/ticket-monitoring</code>，并指出国内线 Google Flights 置信度极差，该项目直采携程低价日历+同程/飞猪/途牛等 10 条国内 OTA 通道（作者回复确认 NAS/Docker 自部署完全免费）。</div>
+          </div>
+        </div>
+
+        <div class="contrast-box">
+          <div class="post-side">
+            <span class="side-tag" style="color:var(--text-muted);">📝 原帖正文（吃土不吐葡萄皮 · 1512赞）</span>
+            <div><strong>《对象给我做的海航666随心飞小程序》</strong>：“太好使了，以后再也不用一个一个查了”（未写名字与状态）。</div>
+          </div>
+          <div>
+            <span class="side-tag" style="color:var(--warn);">💬 评论区揭露真实状态与现成平替</span>
+            <div class="quote-line"><span class="quote-author">@绝世无双（26赞）/ @暮春. / @橙子袁🍊：</span>1. 作者昨日在评论承认“备案未过，未公开上线，需加小红书进群拿体验版”；2. 网友直接点出现成公开小程序<strong>「飞飞玩票」「机票神操作」</strong>早就能查海航666航线图，但<strong>所有第三方小程序都看不到实时余票，查余票必须回海南航空官方 App</strong>！</div>
+          </div>
+        </div>
+
+        <div class="contrast-box">
+          <div class="post-side">
+            <span class="side-tag" style="color:var(--text-muted);">📝 原帖正文（三挡起步 · 2026-11-25）</span>
+            <div><strong>《周杰伦三亚机票便宜方法》</strong>：提到用 259 元次卡换三亚回程，立省 1000 元，未写购买入口与广州行情。</div>
+          </div>
+          <div>
+            <span class="side-tag" style="color:var(--success);">💬 评论区补齐广东广州⇄海口实盘</span>
+            <div class="quote-line"><span class="quote-author">@你真的没发挥（11-28广东）&amp; 作者回复：</span>入口在<strong>航司官方直播间</strong>！广东网友实测用<strong>海航直播间 409元单次卡 × 2 + 税油，约 1,000 元拿下广州⇄海口往返</strong>（未兑换前随时可免费退，但热门日需尽早核销，晚了有卡也兑不到座）。</div>
+          </div>
+        </div>
+
+        <div class="contrast-box">
+          <div class="post-side">
+            <span class="side-tag" style="color:var(--text-muted);">📝 原帖正文（尤比拿 / 小鱼与小猫）</span>
+            <div><strong>《用港澳通行证坐飞机小心这个坑》</strong>：正文末句顺口建议“随身带有效期护照可以直接刷上飞机”。</div>
+          </div>
+          <div>
+            <span class="side-tag" style="color:var(--danger);">💬 评论区+监工紧急纠错</span>
+            <div class="quote-line"><span class="quote-author">@momo &amp; @皮皮皮皮卡湫 追问核实：</span>国内段值机可用护照，但<strong>香港⇄乌鲁木齐往返绝对不能用护照代替赴港签注</strong>！去程进港 1 次 + 返程从乌市飞回香港入境 1 次，必须办妥<strong>港澳通行证 2 次有效签注</strong>，无签注在乌市值机柜台就会被直接拦下！</div>
+          </div>
+        </div>
+
+        <div class="contrast-box">
+          <div class="post-side">
+            <span class="side-tag" style="color:var(--text-muted);">📝 原帖正文（这不过分啊 · B站 BV1axDnY5ET4 / 圆眼君 BV1YM411W7yc）</span>
+            <div><strong>《黑心平台的机票改签费能有多坑》《空姐教你划算买机票》</strong></div>
+          </div>
+          <div>
+            <span class="side-tag" style="color:var(--success);">💬 B站千赞业内评论揭秘底层雷区</span>
+            <div class="quote-line"><span class="quote-author">@tututurnpick（2105赞，前大型航旅员工）&amp; @虾滑的铲屎官Yannieee（1279赞，前外航客服）：</span>① 同舱余票没几张时 OTA 平台改签会加价操作，<strong>改签务必直接找航司官方</strong>；② 票代违规异国/跨航司出票会导致航司后台锁死无法退改，客服想帮也帮不了。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ad Audit Wall -->
+      <div class="grid-2">
+        <div class="card searchable">
+          <h3>🟡 已保留干货但显式打标 <code>[疑似广告/推广]</code> 清单（共 7 项）</h3>
+          <p class="section-lead">遵循收集规则 1：含客观规则/比价线索故保留，但剥离其引流话术，请留意利益相关边界：</p>
+          <ul class="clean-list">
+            <li><span class="badge badge-warn">[疑似流量运营]</span> <strong>锦城爱玩《海航随心飞明天放票！附2027可飞日历》</strong>：带羊毛标签并以共享文档引流；但其整理的<strong>“12月8日22:00放1.1-1.15票、1.22-3.02春运屏蔽”与万年历及官方规则 100% 吻合</strong>，日历干货可信。</li>
+            <li><span class="badge badge-warn">[疑似私域引流]</span> <strong>吃土不吐葡萄皮《对象给我做的海航666随心飞小程序》</strong>（1512赞）：程序未公开备案上线，需加作者小红书号进群；建议直接用海航官方 App 查余票，无需加群。</li>
+            <li><span class="badge badge-warn">[疑似扶持冲量帖]</span> <strong>大太阳🌞《2026年12月广州往返乌鲁木齐1458元》</strong>：带 <code>#旅游万粉扶持计划</code>，问购票渠道只回“直接搜”，评论网友实查为 2000 元；仅保留其“九元标准经济舱含10kg托运”参数作参考，不采信 1458 为可复现价。</li>
+            <li><span class="badge badge-warn">[机票干货+后半段跟团软植]</span> <strong>缺点维生素RMB《1588拿下深圳直飞乌鲁木齐往返》</strong>：前半段海航609+深航699次卡拆解经百条评论对账属实；后半段回复某旅行团报价 4200 元及顶楼 <code>@新疆导游排雷</code> 属跟团引流，已剥离。</li>
+            <li><span class="badge badge-warn">[模板化涨粉帖]</span> <strong>哈里在香港 / Aimee艾米《香港机场离境税200港币攻略》</strong>：两篇文案结构高度雷同且置顶求关注，但核对 <code>apdtrefund.hk</code> 官网后确认三件套凭证属实（唯“3分钟必秒到”过于绝对，陆路亦有人工审核等待案例）。</li>
+            <li><span class="badge badge-warn">[积分推广稿]</span> <strong>网易号《希尔顿积分换海航里程加赠》&amp; 新浪多篇《去三亚机票比价》</strong>：新浪“文旅指南/出行雷达站”跨篇复制 279/390/云闪付减200 且错写“南航仍在天合联盟”，<strong>票价数字已全部判废不予采用</strong>。</li>
+            <li><span class="badge badge-warn">[银行羊毛主观估值]</span> <strong>巧克力袋鼠《香港汇丰RC兑换南航海航限时加赠30%》</strong>：活动本身经金鹏官网核实为真，但作者“每万分随便用出超千”偏主观，且加赠 2027-02-28 前才到账，评论区底下收售 RC 刷屏属灰产请勿交易。</li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <h3>🔴 已直接剔除的明确硬广 / 票代 / 灰产 / 机器人样本</h3>
+          <p class="section-lead">以下内容在调研过程中被监工与 Grok 实时拦截剔除，未污染任何结论与报价：</p>
+          <ul class="clean-list">
+            <li><span class="badge badge-danger">票代放票硬广</span> <strong>星之辰-票务《南航开始放乌鲁木齐往返优惠票了，无机燃！》</strong>（2026-12-09）、<strong>素晴《北京广州成都12月特价票，低至200起》</strong>：典型票务号低价诱饵引流，直接剔除。</li>
+            <li><span class="badge badge-danger">评论区票代围猎</span> 在《揪揪孩子，这机票太贵了》单篇帖子评论区即揪出 4 家票代与 1 个跟团托：<strong>山西丰帆票务代理有限公司、云尚奢旅票务、新一程国际票务、航联票务（发小红书群口令）、三九二十七（伪装游客推新疆1+1包车团）</strong>。</li>
+            <li><span class="badge badge-danger">搜索口令联盟软广</span> 评论区账号 <code>低价机票攻略</code> 刷“搜「省钱搭子042」”，以及网页端大量诱导去 OTA 搜 <code>991991 / 捡漏100 / 出行补贴001 / 燃油全免123</code> 的CPS返利模板文。</li>
+            <li><span class="badge badge-danger">里程买卖灰产</span> 南航积分帖下 <code>潮汕姑凉不潮</code>（“出南航积分 580/万，二卡得等30天”）、<code>事在人为</code>（收里程）及汇丰帖下收售 RC 号——陌生人里程代兑极易触发航司封号废票！</li>
+            <li><span class="badge badge-danger">平台复制粘贴机器人</span> 小红书机票帖评论区大规模出现一字不差的发疯模板刷屏（如 <code>Cloud-Fairy</code> / <code>夏至至</code> 重复刷 200 字“机票真的越来越贵了…干脆今年哪也不去了”，以及“不去韩国首尔”“卸载五大OTA”机器人），已全量清洗。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: EXPANSION LEADS & SUPERVISOR LOG ==================== -->
+    <section id="tab-leads" class="tab-panel">
+      <div class="card searchable">
+        <h2>值得继续深挖的 8 条高价值拓展线索（已完成第一层浅核实）</h2>
+        <p class="section-lead">按你的规则 3：以下衍生点已完成真实性与第一层边界核验，简明呈现；你对哪条感兴趣，直接点名我即可深入实操或拉实时数据：</p>
+
+        <div class="grid-2">
+          <div class="kpi-card">
+            <div class="hero-badges"><span class="badge badge-primary">线索 1 · 极客工具</span><span class="badge badge-success">GitHub 已验真</span></div>
+            <h3>本地部署 10-OTA 机票监控：<code>dengmeiluan/ticket-monitoring</code></h3>
+            <p class="kpi-note">
+              <strong>第一层核实</strong>：2026-12-01 仍在更新（542 Star，Apache-2.0 开源免费，无卖课）。支持监控携程、飞猪、同程、途牛、去哪儿App、智行共 10 条通道的现金低价、航班号与舱位，绘制价格 K 线并接钉钉机器人低价报警。<br>
+              <strong>若要深挖</strong>：我可直接拉取源码帮你在本机配置监控「广深港⇄乌市」「广州⇄海口/三亚」元旦与春节指定日期自动盯盘！
+            </p>
+          </div>
+
+          <div class="kpi-card">
+            <div class="hero-badges"><span class="badge badge-success">线索 2 · 海南侧翼</span><span class="badge badge-accent">东环高铁直通</span></div>
+            <h3>琼海博鳌机场（BAR）错峰进出岛 + 东环高铁去三亚/万宁</h3>
+            <p class="kpi-note">
+              <strong>第一层核实</strong>：三亚高价帖多次提及“看旁边博鳌机场”，且博鳌站就在美兰—三亚的海南东环高铁正线上（去万宁/陵水/三亚极顺）。<br>
+              <strong>若要深挖</strong>：可专项核查 2027 春运广州/深圳/佛山/珠海直飞博鳌（BAR）的班期与同日对比海口/三亚的真实票价差。
+            </p>
+          </div>
+
+          <div class="kpi-card">
+            <div class="hero-badges"><span class="badge badge-warn">线索 3 · 春运保底出岛</span><span class="badge badge-accent">水铁空联运</span></div>
+            <h3>湛江高铁 / 湛江吴川机场 + 琼州海峡轮渡过海破局</h3>
+            <p class="kpi-note">
+              <strong>第一层核实</strong>：B站 92万播视频下 2,581 赞高赞方案（“坐船去湛江，再坐飞机/高铁回广州”），是初六至初八全岛经济舱售罄时的物理兜底通道。<br>
+              <strong>若要深挖</strong>：可深查海口秀英港/新海港→徐闻港船票预约机制、接驳耗时，以及 1–2 月琼州海峡冬季大雾停航的历史风险窗口。
+            </p>
+          </div>
+
+          <div class="kpi-card">
+            <div class="hero-badges"><span class="badge badge-primary">线索 4 · 粤疆中转羊毛</span><span class="badge badge-success">省一晚住宿</span></div>
+            <h3>兰州“经兰飞” / 西安“西悦行” / 郑州机场免费中转酒店实测</h3>
+            <p class="kpi-note">
+              <strong>第一层核实</strong>：纯国内中转免费房由机场集团提供（微信“中转旅客服务通”/“西安机场旅客服务”小程序，隔夜 8–24h/48h 一人一床，单住补 100–120 元），但各年份网文对预约时限说法不一。<br>
+              <strong>若要深挖</strong>：可按你初步意向的出发日，逐一核清兰州/西安/青岛/郑州四场 2026 冬春现行小程序申领细则与合作酒店名单。
+            </p>
+          </div>
+
+          <div class="kpi-card">
+            <div class="hero-badges"><span class="badge badge-purple">线索 5 · 滑雪延伸</span><span class="badge badge-primary">昨日新规</span></div>
+            <h3>南航雪具免费托运客服口径 &amp; 天津航空 826 票号免费带板</h3>
+            <p class="kpi-note">
+              <strong>第一层核实</strong>：天津航空 2026-12-08 刚官宣至 2027-03-31 经乌市中转赴阿勒泰/富蕴等五地可额外免费托运一套 ≤20kg 雪具；南航官网两份雪具收费表存在冲突。<br>
+              <strong>若要深挖</strong>：若你去乌鲁木齐涉及带雪具或联程阿勒泰，可继续深扒各航司具体子舱位的雪板打包与免费政策。
+            </p>
+          </div>
+
+          <div class="kpi-card">
+            <div class="hero-badges"><span class="badge badge-purple">线索 6 · 积分调表倒计时</span><span class="badge badge-danger">1月4日截止</span></div>
+            <h3>亚洲万里通 2027-01-05 伙伴贬值前锁票 &amp; 汇丰 RC 囤明年疆票</h3>
+            <p class="kpi-note">
+              <strong>第一层核实</strong>：亚万伙伴航司兑换表将于 2027-01-05 00:00 上调（1.4前出票锁旧价）；香港汇丰 RC 12月兑金鹏/南航加赠 30% 于 2027-02-28 前到账。<br>
+              <strong>若要深挖</strong>：如果你持有香港汇丰卡或亚万积分，可按你的积分池精算最优兑换路径。
+            </p>
+          </div>
+
+          <div class="kpi-card">
+            <div class="hero-badges"><span class="badge badge-accent">线索 7 · 家庭出行</span><span class="badge badge-success">海航/南航规则</span></div>
+            <h3>南航“成人里程票+补绑儿童现金半价票” &amp; 海航家庭账户规则</h3>
+            <p class="kpi-note">
+              <strong>第一层核实</strong>：评论区多位家长实测春节成人先换里程票、儿童买公布全价五折现金票（或海航666激活家庭成员共享段数）。<br>
+              <strong>若要深挖</strong>：若有儿童或多人同行，可逐条核对无成人陪伴风险及已出成人里程票后线上/电话关联儿童票流程。
+            </p>
+          </div>
+
+          <div class="kpi-card">
+            <div class="hero-badges"><span class="badge badge-primary">线索 8 · 官方直销新入口</span><span class="badge badge-accent">零代理费</span></div>
+            <h3>12306 App 空铁联运/机票频道 vs 航旅纵横直销实测对比</h3>
+            <p class="kpi-note">
+              <strong>第一层核实</strong>：小红书与B站评论区均有人推荐用 12306 买机票及空铁联运（美兰高铁+机票一单结算），以及航旅纵横 30+ 航司官方直销无捆绑套餐。<br>
+              <strong>若要深挖</strong>：可在你定下大概出行日期后，直接做四条航线的实时切片比价表。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <h2>🛡️ Antigravity 监工 Grok 4.7（<code>xhigh</code>）四轮检索执行审计账单</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>轮次</th>
+                <th>模型与思考档位</th>
+                <th>Grok 执行动作与推理消耗</th>
+                <th>监工审查发现与主动纠偏动作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第 1 轮</strong><br>冬季通用省钱层</td>
+                <td><code>grok-4.7</code><br><code>xhigh</code> (Extra High)</td>
+                <td class="num">29 轮工具交互<br>20,937 思考 Tokens<br>深读 7 篇小红书 + 4 支B站</td>
+                <td>识别出 Grok 对 12 月最新国内燃油费留白、且有 3 篇千赞工具/积分帖只看列表未点正文；<strong>监工联网补齐 2026-12-05 燃油费官方通知（80/150元），并将漏读高赞帖立项打入第 4 轮补查</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>第 2 轮</strong><br>广/深/港 ⇄ 乌鲁木齐</td>
+                <td><code>grok-4.7</code><br><code>xhigh</code> (Extra High)</td>
+                <td class="num">21 轮工具交互<br>17,344 思考 Tokens<br>深读 7 篇小红书 + 3 支B站</td>
+                <td>Grok 抓出香港双签注翻车、200港币退税改线上及评论区 4 家票代；<strong>监工追查补齐了 Grok 未定性的九元广乌线实质（实为 <code>AQ1165/6</code> 经停贵阳）及南航中转免费房仅限国际/港澳台联程的关键边界</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>第 3 轮</strong><br>广州 ⇄ 海口/三亚</td>
+                <td><code>grok-4.7</code><br><code>xhigh</code> (Extra High)</td>
+                <td class="num">24 轮工具交互<br>26,036 思考 Tokens<br>深读 7 篇小红书 + 3 支B站</td>
+                <td>Grok 深入《南航明珠手册》成功纠偏“广琼属特殊表 10,000 里程而非普通 6,000 里程”，并证伪“美兰改买西环崖州站”伪神技；<strong>监工发现末尾 2 篇三亚帖评论因并发超时漏拉，亲自调用 <code>agent-reach</code> 补拉回 63 条评论，挖出广东网友“海航直播间409次卡广州海口往返1k”实盘</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>第 4 轮</strong><br>高赞线索精准补漏</td>
+                <td><code>grok-4.7</code><br><code>xhigh</code> (Extra High)</td>
+                <td class="num">23 轮工具交互<br>16,121 思考 Tokens<br>穿透 GitHub &amp; 金鹏/退税官网</td>
+                <td>完成 4 大悬念闭环：验明 <code>dengmeiluan/ticket-monitoring</code> 开源仓库为真、查明汇丰 RC 加赠 30% 最晚 2027-02-28 到账救不了春运、海航666小程序未备案上线属进群引流、以及 <code>apdtrefund.hk</code> 退税官方仅需三件套。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Theme toggle
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+    });
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    let activeTabId = 'tab-overview';
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        activeTabId = target;
+        // Clear search if switching tabs manually
+        if (searchInput.value.trim() !== '') {
+          searchInput.value = '';
+          applySearch('');
+        }
+        tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+        panels.forEach(p => p.classList.toggle('active', p.id === target));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Global keyword search across all tabs
+    const searchInput = document.getElementById('globalSearch');
+    const searchBanner = document.getElementById('searchBanner');
+    const searchableCards = document.querySelectorAll('.searchable');
+
+    function applySearch(q) {
+      const kw = q.trim().toLowerCase();
+      if (!kw) {
+        searchBanner.style.display = 'none';
+        searchableCards.forEach(c => c.classList.remove('hidden-by-search'));
+        panels.forEach(p => p.classList.toggle('active', p.id === activeTabId));
+        return;
+      }
+      // Show all panels that have matching cards
+      let matchCount = 0;
+      panels.forEach(panel => {
+        let panelHasMatch = false;
+        panel.querySelectorAll('.searchable').forEach(card => {
+          const hit = card.textContent.toLowerCase().includes(kw);
+          card.classList.toggle('hidden-by-search', !hit);
+          if (hit) {
+            panelHasMatch = true;
+            matchCount++;
+          }
+        });
+        panel.classList.toggle('active', panelHasMatch);
+      });
+      searchBanner.style.display = 'block';
+      searchBanner.textContent = matchCount > 0
+        ? `全局筛选「${q}」：共命中 ${matchCount} 个攻略模块（清空搜索框即可恢复分栏视图）`
+        : `未找到包含「${q}」的模块，请尝试换个关键词（如：里程、次卡、退税、美兰、行李、签注）`;
+    }
+
+    searchInput.addEventListener('input', e => applySearch(e.target.value));
+  </script>
+</body>
+</html>
